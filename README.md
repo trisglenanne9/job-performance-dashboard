@@ -1,32 +1,25 @@
-# 3 Ons Dashboard: are an accounting firm's audit and tax jobs on time, on budget and on point?
+# Job Performance Dashboard: are an accounting firm's audit and tax jobs on time, on budget and on point?
 
 An accounting and advisory firm in Malaysia uses it to decide which audit and tax jobs to chase before they miss their deadline, which finished jobs did not pay for the time spent on them, and how much fee lost to resigning clients still has to be won back. It replaced a Power BI report that needed a Power BI licence for everyone who opened it.
 In use since June 2026 by the heads of Audit and Tax and their team managers.
 
 **3 Ons** is the firm's name for three questions asked of every job. **On Time**: did the draft go out within the firm's target number of days from the client's management accounts coming in? (This showcase uses 30 days for audit and 40 for tax; the firm's own targets, client tiers and status wording are not published.) **On Budget**: did the fee cover the cost of the staff time booked to the job? **On Point**: did a reviewed job go through the firm's quality-review form? A fourth part tracks the clients who leave.
 
-🎬 **The 1-minute explainer** (voice and captions): what changed from the Power BI report, where the data comes from, and what one press of Refresh does (made-up data)
+[![Cover: Is every job on time, within budget and checked for quality? Click to watch the 1:29 walkthrough.](docs/images/video-cover.png)](https://trisglenanne9.github.io/job-performance-dashboard/video.mp4)
 
-
-
-
-
-https://github.com/user-attachments/assets/4844a748-6c5d-41b9-9ada-ce9973ab7c2d
-
-
-
+🎬 **[Watch the 1:29 walkthrough](https://trisglenanne9.github.io/job-performance-dashboard/video.mp4)** (narrated, with captions): the problem, the approach, then the dashboard at work. Every number is made up.
 
 > **About the data:** every number, company and person on this page and in the demo is made up. The real dashboard runs on the firm's own data and is private.
 
 | | |
 |---|---|
-| 🖱️ **[Try the demo](https://trisglenanne9.github.io/3ons-dashboard/)** | the real dashboard with made-up data, in your browser, no login |
+| 🖱️ **[Try the demo](https://trisglenanne9.github.io/job-performance-dashboard/)** | the real dashboard with made-up data, in your browser, no login |
 | 📘 **[User guide](docs/GUIDE.md)** | every tab, chart, filter and definition |
 | 🛠️ **[Technical architecture](docs/ARCHITECTURE.md)** | the same design in developer detail |
 
 ## Before and now
 
-| | Before: one Power BI report | Now: the 3 Ons dashboard |
+| | Before: one Power BI report | Now: the Job Performance Dashboard |
 |---|---|---|
 | **Who can open it** | a Power BI licence for each viewer | anyone with a company sign-in, in any browser |
 | **How fresh** | as at the file's last refresh | Refresh rebuilds every figure from today's files in about a minute; a frozen copy is saved every Saturday |
