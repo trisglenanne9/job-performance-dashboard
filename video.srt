@@ -1,0 +1,101 @@
+1
+00:00:01,000 --> 00:00:05,616
+An accounting firm asks three questions
+about every audit and tax job.
+
+2
+00:00:05,816 --> 00:00:06,741
+Was it on time?
+
+3
+00:00:06,741 --> 00:00:08,839
+Did the fee cover the hours spent?
+
+4
+00:00:08,839 --> 00:00:10,504
+Was it checked for quality?
+
+5
+00:00:10,704 --> 00:00:15,392
+But the answers were spread across
+about 30 files, kept by different teams.
+
+6
+00:00:15,592 --> 00:00:17,577
+A report pulled them together.
+
+7
+00:00:17,577 --> 00:00:21,744
+It needed a paid licence to open,
+and it was often out of date.
+
+8
+00:00:22,844 --> 00:00:28,012
+The brief was simple: match the old
+report's numbers first, then improve.
+
+9
+00:00:28,212 --> 00:00:31,868
+So this project rebuilt every
+rule from the old report.
+
+10
+00:00:32,068 --> 00:00:35,943
+Each number is worked out again
+from the files each team keeps,
+
+11
+00:00:35,943 --> 00:00:37,788
+with nothing typed in by hand.
+
+12
+00:00:37,988 --> 00:00:43,012
+Then every job was checked against the old
+report, before anything new was added.
+
+13
+00:00:44,112 --> 00:00:46,304
+Here is the finished dashboard.
+
+14
+00:00:46,504 --> 00:00:51,624
+In daily use, one press of Refresh
+rebuilds every figure from those files.
+
+15
+00:00:51,824 --> 00:00:55,480
+Click the jobs running late,
+and every chart follows.
+
+16
+00:00:55,680 --> 00:00:59,408
+Of 249 jobs, 11 are running late.
+
+17
+00:00:59,608 --> 00:01:01,968
+Open a team to see its clients.
+
+18
+00:01:02,168 --> 00:01:06,952
+The page shows when it was last rebuilt,
+and warns you if a file goes missing.
+
+19
+00:01:07,152 --> 00:01:11,840
+It is hosted in the firm's own Microsoft
+cloud, so there is nothing to install.
+
+20
+00:01:12,040 --> 00:01:16,608
+Anyone can press Refresh, and everyone
+then sees the same new figures.
+
+21
+00:01:16,808 --> 00:01:19,816
+Only people with a company
+email can open it.
+
+22
+00:01:20,016 --> 00:01:24,296
+Before launch, every job's
+status matched the old report.
