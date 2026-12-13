@@ -4,7 +4,7 @@
 
 ## 1. Who uses it and for what
 
-The heads of Audit and Tax and their team managers use it to:
+The firm's audit and tax teams use it to:
 
 - see how many audit and tax jobs are in this year, and what share is on time: audit drafts within **30 days** of the management accounts coming in, tax drafts within **40 days** (the targets used in this demo);
 - find the late jobs, by team, job status and client category, down to the company;
@@ -16,7 +16,7 @@ The heads of Audit and Tax and their team managers use it to:
 
 | When | What |
 |---|---|
-| Every working day | The teams update their tax control workbooks and audit trackers as jobs move: status, dates, the weekly comment. Anyone can press **Refresh** to pull the latest in (usually 60 to 90 seconds). |
+| Every working day | The teams update their tax workbooks and audit trackers as jobs move: status, dates, the weekly comment. Anyone can press **Refresh** to pull the latest in (usually 60 to 90 seconds). |
 | Overnight | The practice-management system's client export is renewed in SharePoint, and its job and timesheet exports are updated automatically too. The next refresh picks them up. |
 | Every week, at the review of open jobs with each team manager | Start on the Job Tracker; go to Audit 30D and Tax 40D for the late jobs, the TBA tabs for the jobs that missed, then the Resignation Trackers. |
 | Every Friday | A new week starts. The Resignation Tracker opens on the week that ended the day before (Friday to Thursday). |

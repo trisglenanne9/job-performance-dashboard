@@ -1,7 +1,7 @@
 # Job Performance Dashboard: are an accounting firm's audit and tax jobs on time, on budget and on point?
 
 An accounting and advisory firm in Malaysia uses it to decide which audit and tax jobs to chase before they miss their deadline, which finished jobs did not pay for the time spent on them, and how much fee lost to resigning clients still has to be won back. It replaced a Power BI report that needed a Power BI licence for everyone who opened it.
-In use since June 2026 by the heads of Audit and Tax and their team managers.
+In use since June 2026 by the firm's audit and tax teams.
 
 **3 Ons** is the firm's name for three questions asked of every job. **On Time**: did the draft go out within the firm's target number of days from the client's management accounts coming in? (This showcase uses 30 days for audit and 40 for tax; the firm's own targets, client tiers and status wording are not published.) **On Budget**: did the fee cover the cost of the staff time booked to the job? **On Point**: did a reviewed job go through the firm's quality-review form? A fourth part tracks the clients who leave.
 
@@ -13,7 +13,7 @@ In use since June 2026 by the heads of Audit and Tax and their team managers.
 
 | | |
 |---|---|
-| 🖱️ **[Try the demo](https://trisglenanne9.github.io/job-performance-dashboard/)** | the real dashboard with made-up data, in your browser, no login |
+| 🖱️ **[Try the demo](https://trisglenanne9.github.io/job-performance-dashboard/)** | the real dashboard with made-up data, in your browser, no login (Refresh is switched off in the demo) |
 | 📘 **[User guide](docs/GUIDE.md)** | every tab, chart, filter and definition |
 | 🛠️ **[Technical architecture](docs/ARCHITECTURE.md)** | the same design in developer detail |
 
@@ -29,14 +29,14 @@ In use since June 2026 by the heads of Audit and Tax and their team managers.
 
 ## The problem
 
-The figures live in about thirty workbooks and exports kept by different teams: three yearly tax control workbooks, six audit team trackers, the resignation registers, two quality-review trackers, and the practice-management system's job and timesheet exports. A Power BI report pulled them together, but everyone who opened it needed a Power BI licence, it showed whatever its last refresh had pulled in, and its rules were hidden in page filters, saved slicer selections and measures that nobody could see from the page.
+The figures live in about thirty workbooks and exports kept by different teams: three yearly tax workbooks, six audit team trackers, the resignation registers, two quality-review trackers, and the practice-management system's job and timesheet exports. A Power BI report pulled them together, but every viewer needed a Power BI licence, it only showed what its last refresh had pulled in, and its rules were hidden in page filters, saved slicer selections and measures that nobody could see from the page.
 
 The brief was simple: **match the Power BI numbers first, then improve**, and type nothing in by hand. Every figure is worked out again from the teams' own files each time the data is refreshed.
 
 ## What it shows
 
 - **Job Tracker:** how many audit and tax jobs have their management accounts in this year, what share is on time, and whether reviewed work went through On Point?
-- **TBA Tracker:** of the audit jobs completed and the tax returns submitted, how many covered the cost of their time?
+- **TBA Tracker (the budget test):** of the audit jobs completed and the tax returns submitted, how many covered the cost of their time?
 - **Audit 30D:** which audit jobs are past 30 days, and in which job status, client category and team?
 - **Tax 40D:** which tax jobs are past 40 days, what do they bill, and which team holds them?
 - **Audit TBA:** which completed audit jobs missed the budget test, by team and client category, and which companies are they?
@@ -50,7 +50,7 @@ The brief was simple: **match the Power BI numbers first, then improve**, and ty
 ```mermaid
 flowchart LR
   subgraph SRC["Source files, read only"]
-    TAX["3 tax control workbooks<br/>+ tax client index"]
+    TAX["3 tax workbooks<br/>+ tax client index"]
     AUD["6 audit team trackers<br/>+ audit resignation sheet"]
     PMS["Practice-management exports<br/>jobs, timesheets, clients"]
     QR["2 quality-review trackers"]
@@ -78,7 +78,7 @@ flowchart LR
 
 | Source | What it holds | How it's read | How often |
 |---|---|---|---|
-| Three yearly tax control workbooks | every tax client per year: status, team, client category, when the management accounts came in, days to draft, the weekly comment; plus the tax quality-review submissions | from SharePoint, never changed | updated by the tax team as jobs move; read on every refresh |
+| Three yearly tax workbooks | every tax client per year: status, team, client category, when the management accounts came in, days to draft, the weekly comment; plus the tax quality-review submissions | from SharePoint, never changed | updated by the tax team as jobs move; read on every refresh |
 | Six audit team trackers | every audit job: status, stage, days from management accounts to draft, audit fee, client category | from SharePoint, never changed | updated by each audit team; read on every refresh |
 | Resignation registers | audit and tax clients who resigned, with date, reason, fee, team and category | from SharePoint, never changed | read on every refresh |
 | Accounting resignations | clients leaving accounting services, which services, approval status | a SharePoint list, read only | read on every refresh |
@@ -101,7 +101,7 @@ It takes about a minute, and then everyone sees the same new figures.
 
 ## How it stays right
 
-- **Matched the old report first.** The old report's own stored data was run through the new engine: the status of every tax and audit job came out 100% the same, and the tax on-time bands 100% the same. The audit on-time bands matched 91.99%, and every difference is a job sitting one day either side of a band boundary because the source workbook's own day count has moved on since Power BI froze it. The Audit On Time percentage counts the days directly, so it is not affected.
+- **Matched the old report first.** The old report's own stored data was run through the new engine: every job's status and the tax on-time bands came out 100% the same. The audit on-time bands matched 91.99%; each difference is a job one day either side of a band edge, because the source workbook's own day count has moved on since Power BI froze it.
 - **Matched the other dashboard.** The referred-work figures agree exactly with the dashboard they come from.
 - **Nothing hard-coded.** Every figure is recomputed from the source files on each refresh, with the same rules as the old report, written down in one place.
 - **Says when it isn't right.** The page shows when the figures were last rebuilt, in Malaysia time. A warning appears if a source failed to load, if a file was only found by searching (someone moved it), if cost rates came from the saved copy, or if the figures are three or more days old.
@@ -176,12 +176,10 @@ All Microsoft, all inside the firm's own setup:
 
 | | |
 |---|---|
-| Used by | the heads of Audit and Tax and their team managers |
 | Tabs | 9, rebuilt from the old Power BI report |
 | Sources read | 29, never changed: 27 workbooks and exports, 1 SharePoint list, 1 file from another dashboard |
 | Refresh | on request (usually 60 to 90 seconds), and every Saturday before the weekly copy |
-| Accuracy at go-live | job status 100% and tax on-time bands 100% against the old report; audit on-time bands 91.99%, every gap explained |
-| Licences | no Power BI licences needed to view it |
+| Checked against the old report | the old report's rules rebuilt one for one; every job's status matched it at go-live |
 | In use since | June 2026 |
 
 ## Made by

@@ -69,7 +69,7 @@ The engine that runs in the Function is the same code that runs on a laptop. The
 
 | Source | Holds | Access | Refresh | Notes |
 |---|---|---|---|---|
-| Tax control workbooks (3, one per year) | one row per tax client per financial year: tax status, tax team, client category, year end, the date the management accounts came in, day counts to data-in, draft and submission, weekly comment; an On Point tab with quality-review submissions | Graph, by item ID | every refresh | stacked; de-duplicated on company + year end + service |
+| Tax workbooks (3, one per year) | one row per tax client per financial year: tax status, tax team, client category, year end, the date the management accounts came in, day counts to data-in, draft and submission, weekly comment; an On Point tab with quality-review submissions | Graph, by item ID | every refresh | stacked; de-duplicated on company + year end + service |
 | Tax client index (1) | the sheet of resigned or closed tax clients: date, tax fee | Graph, by item ID | every refresh | joined to the client export for team and category |
 | Audit trackers (6, one per audit team) | one row per audit job: detailed and rolled-up job status, audit stage, days from management accounts to draft, audit fee, client category, delay reason | Graph, by item ID | every refresh | macro-enabled workbooks with the header on row 2; two job types outside the report's scope are dropped |
 | Audit resignation sheet (1) | this year's audit resignations: date logged, reason, fee, team, client category | Graph, by item ID | every refresh | reasons grouped into categories by a lookup carried over from the old report |
@@ -78,7 +78,7 @@ The engine that runs in the Function is the same code that runs on a laptop. The
 | Practice-management time reports (6) | every timesheet line: staff, date, hours, task, billable amount | Graph, by item ID | automated CSV export | a current file and an older one per entity; together the bulk of the download |
 | Practice-management client export (1) | each client's tax team and client category | Graph, by item ID | nightly export | contact-level, so one client appears on many rows |
 | Client reports for audit and accounting (2) | client lists | Graph, by item ID | every refresh | fetched but not used by any current view |
-| Tax quality-review form (1) | On Point submissions | Graph, by item ID | every refresh | fallback only: the On Point tab of the current tax control workbook is preferred because the form copy runs behind |
+| Tax quality-review form (1) | On Point submissions | Graph, by item ID | every refresh | fallback only: the On Point tab of the current tax workbook is preferred because the form copy runs behind |
 | Audit quality-review tracker (1) | On Point submissions per audit job | Graph, by item ID | every refresh | optional: if it can't be read, audit jobs read as "no submission" and the page says so |
 | Staff listings (2, OneDrive) | each person's grade, year by year | Graph, by site + item ID | every refresh | optional: falls back to a saved snapshot, and the page says so |
 | Cost-rate table | cost rate per grade per year | shipped with the engine | when rates change | the one constant, decoded from the old `.pbix` |
@@ -174,7 +174,7 @@ There is deliberately no hourly timer: the data refreshes when someone asks, and
    - money arriving as `1,234.56` text from the CSV exports became blank, silently dropping every value of 1,000 or more;
    - timesheet durations arriving as `1:30` text were charged as a full day each, inflating cost several-fold;
    - where the practice-management system held two jobs for the same client and year, an empty duplicate was picked over the one carrying the fee;
-   - the standalone quality-review form ran two months behind the copy in the tax control workbook, turning the Tax On Point ring upside down;
+   - the standalone quality-review form ran two months behind the copy in the tax workbook, turning the Tax On Point ring upside down;
    - the client export lists a client on many rows, and taking the first one left some resigned clients with no team;
    - dates from the SharePoint list arrived in UTC and showed as the day before;
    - a zero invoice produced `-Infinity`, which made the browser reject the whole file;
@@ -198,7 +198,7 @@ There is deliberately no hourly timer: the data refreshes when someone asks, and
 
 ## 11. Known limits
 
-- **Year-bound sources.** The tax control workbooks are one per year, and each new year's workbook has to be added to the source map. The "this year" views follow the calendar year of the build date, so they move on 1 January.
+- **Year-bound sources.** The tax workbooks are one per year, and each new year's workbook has to be added to the source map. The "this year" views follow the calendar year of the build date, so they move on 1 January.
 - **The cost-rate table is a constant.** A new grade or a new year's rates means updating it. If the staff listings can't be read, cost comes from a saved snapshot, and the page says so.
 - **Item IDs can go stale.** A file that is deleted and uploaded again gets a new ID. The fallbacks only help where the app can see the library, so on some sites the stored ID has to be updated.
 - **Referred work does not follow the date pickers.** It is the other dashboard's figure for the year to date, so Fees to Cover is only meaningful on the YTD tab.
