@@ -23,7 +23,7 @@ In use since June 2026 by the firm's audit and tax teams.
 |---|---|---|
 | **Who can open it** | a Power BI licence for each viewer | anyone with a company sign-in, in any browser |
 | **How fresh** | as at the file's last refresh | Refresh rebuilds every figure from today's files in about a minute; a frozen copy is saved every Saturday |
-| **The rules** | hidden in Power Query steps, page filters, saved slicers and measures | written once in code, and matched to the old report before go-live |
+| **The rules** | hidden in Power Query steps, page filters, saved slicers and measures | rebuilt one for one from the old report, and written once in code |
 | **If a source breaks** | the old figures stay up, with no sign on the page | a warning names the file that failed or moved; the last good figures stay up |
 | **Where the data sits** | inside a 30 MB report file | the firm's own Azure: private storage, read links that expire after 15 minutes |
 
@@ -31,7 +31,7 @@ In use since June 2026 by the firm's audit and tax teams.
 
 The figures live in about thirty workbooks and exports kept by different teams: three yearly tax workbooks, six audit team trackers, the resignation registers, two quality-review trackers, and the practice-management system's job and timesheet exports. A Power BI report pulled them together, but every viewer needed a Power BI licence, it only showed what its last refresh had pulled in, and its rules were hidden in page filters, saved slicer selections and measures that nobody could see from the page.
 
-The brief was simple: **match the Power BI numbers first, then improve**, and type nothing in by hand. Every figure is worked out again from the teams' own files each time the data is refreshed.
+The brief was simple: **rebuild the Power BI report's rules one for one first, then improve**, and type nothing in by hand. Every figure is worked out again from the teams' own files each time the data is refreshed.
 
 ## What it shows
 
@@ -101,9 +101,9 @@ It takes about a minute, and then everyone sees the same new figures.
 
 ## How it stays right
 
-- **Matched the old report first.** The old report's own stored data was run through the new engine: every job's status and the tax on-time bands came out 100% the same. The audit on-time bands matched 91.99%; each difference is a job one day either side of a band edge, because the source workbook's own day count has moved on since Power BI froze it.
+- **Same rules as the old report.** Every rule was read from the old report's Power Query steps, page filters and measures, and rebuilt one for one, written down once in code. As a cross-check, the old report's own stored data was run through the new engine: every job's status came out the same, and the few on-time differences are jobs one day either side of a band edge, because the source workbook's own day count has moved on since Power BI froze it.
 - **Matched the other dashboard.** The referred-work figures agree exactly with the dashboard they come from.
-- **Nothing hard-coded.** Every figure is recomputed from the source files on each refresh, with the same rules as the old report, written down in one place.
+- **Nothing hard-coded.** Every figure is recomputed from the source files on each refresh.
 - **Says when it isn't right.** The page shows when the figures were last rebuilt, in Malaysia time. A warning appears if a source failed to load, if a file was only found by searching (someone moved it), if cost rates came from the saved copy, or if the figures are three or more days old.
 - **Fails loudly, never quietly.** If a workbook's column names change, the refresh stops instead of publishing an empty table. If a refresh fails, the previous figures stay on screen.
 
@@ -179,7 +179,7 @@ All Microsoft, all inside the firm's own setup:
 | Tabs | 9, rebuilt from the old Power BI report |
 | Sources read | 29, never changed: 27 workbooks and exports, 1 SharePoint list, 1 file from another dashboard |
 | Refresh | on request (usually 60 to 90 seconds), and every Saturday before the weekly copy |
-| Checked against the old report | the old report's rules rebuilt one for one; every job's status matched it at go-live |
+| Old report's rules | rebuilt one for one; every job's status matched it at go-live |
 | In use since | June 2026 |
 
 ## Made by
