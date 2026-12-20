@@ -30,72 +30,76 @@ It needed a paid licence to open,
 and it was often out of date.
 
 8
-00:00:22,844 --> 00:00:28,012
-The brief was simple: match the old
-report's numbers first, then improve.
+00:00:22,844 --> 00:00:24,310
+The brief was simple:
 
 9
-00:00:28,212 --> 00:00:31,868
-So this project rebuilt every
-rule from the old report.
+00:00:24,310 --> 00:00:28,708
+rebuild the old report's rules
+one for one first, then improve.
 
 10
-00:00:32,068 --> 00:00:35,943
+00:00:28,908 --> 00:00:32,468
+So this project wrote each
+rule down once, in code.
+
+11
+00:00:32,668 --> 00:00:36,543
 Each number is worked out again
 from the files each team keeps,
 
-11
-00:00:35,943 --> 00:00:37,788
+12
+00:00:36,543 --> 00:00:38,388
 with nothing typed in by hand.
 
-12
-00:00:37,988 --> 00:00:43,012
+13
+00:00:38,588 --> 00:00:43,612
 Then every job was checked against the old
 report, before anything new was added.
 
-13
-00:00:44,112 --> 00:00:46,304
+14
+00:00:44,712 --> 00:00:46,904
 Here is the finished dashboard.
 
-14
-00:00:46,504 --> 00:00:51,624
+15
+00:00:47,104 --> 00:00:52,224
 In daily use, one press of Refresh
 rebuilds every figure from those files.
 
-15
-00:00:51,824 --> 00:00:55,480
+16
+00:00:52,424 --> 00:00:56,080
 Click the jobs running late,
 and every chart follows.
 
-16
-00:00:55,680 --> 00:00:59,408
+17
+00:00:56,280 --> 00:01:00,008
 Of 249 jobs, 11 are running late.
 
-17
-00:00:59,608 --> 00:01:01,968
+18
+00:01:00,208 --> 00:01:02,568
 Open a team to see its clients.
 
-18
-00:01:02,168 --> 00:01:06,952
+19
+00:01:02,768 --> 00:01:07,552
 The page shows when it was last rebuilt,
 and warns you if a file goes missing.
 
-19
-00:01:07,152 --> 00:01:11,840
+20
+00:01:07,752 --> 00:01:12,440
 It is hosted in the firm's own Microsoft
 cloud, so there is nothing to install.
 
-20
-00:01:12,040 --> 00:01:16,608
+21
+00:01:12,640 --> 00:01:17,208
 Anyone can press Refresh, and everyone
 then sees the same new figures.
 
-21
-00:01:16,808 --> 00:01:19,816
+22
+00:01:17,408 --> 00:01:20,416
 Only people with a company
 email can open it.
 
-22
-00:01:20,016 --> 00:01:24,296
+23
+00:01:20,616 --> 00:01:24,896
 Before launch, every job's
 status matched the old report.
